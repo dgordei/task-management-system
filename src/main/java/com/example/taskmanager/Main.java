@@ -1,12 +1,28 @@
 package com.example.taskmanager;
 
 import com.example.taskmanager.model.Task;
+import com.example.taskmanager.service.TaskService;
 
 public class Main {
     public static void main(String[] args) {
-        Task task = new Task(1L, "Learn Git");
+        TaskService taskService = new TaskService();
+        Task firstTask = taskService.createTask("Learn Git");
+        Task secondTask = taskService.createTask("Practice Java");
 
-        System.out.println("Task ID: " + task.getId());
-        System.out.println("Task Title: " + task.getTitle());
+        System.out.println("All tasks:");
+
+        for (Task t: taskService.getAllTasks()){
+            System.out.println(t.getId() + ": " + t.getTitle());
+        }
+
+        System.out.println("\nFind task by ID:");
+
+        taskService.findById(firstTask.getId())
+                        .ifPresent(task -> System.out.println(task.getTitle()));
+
+        System.out.println("\nDelete task:");
+
+        boolean deleted = taskService.deleteTask(secondTask.getId());
+        System.out.println("Task deleted: " + deleted);
     }
 }
