@@ -6,7 +6,9 @@ import com.example.taskmanager.service.TaskService;
 public class Main {
     public static void main(String[] args) {
         TaskService taskService = new TaskService();
-        System.out.println("Task Management System");
+
+        System.out.println("Task Management System - Task Manager");
+
         Task firstTask = taskService.createTask("Learn Git");
         Task secondTask = taskService.createTask("Practice Java");
 
