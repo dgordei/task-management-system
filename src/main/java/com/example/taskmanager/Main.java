@@ -8,6 +8,7 @@ public class Main {
         TaskService taskService = new TaskService();
 
         System.out.println("Task Management System - Task Manager");
+        System.out.println("Application is running");
 
         Task firstTask = taskService.createTask("Learn Git");
         Task secondTask = taskService.createTask("Practice Java");
