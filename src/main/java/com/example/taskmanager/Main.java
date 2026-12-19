@@ -8,13 +8,14 @@ public class Main {
         TaskService taskService = new TaskService();
         System.out.println("Task Manager");
 
-        Task firstTask = taskService.createTask("Learn Git");
-        Task secondTask = taskService.createTask("Practice Java");
+        Task firstTask = taskService.createTask("Learn Git","Study Git commands and workflows");
+        Task secondTask = taskService.createTask("Practice Java", "Improve Java programming skills");
 
         System.out.println("All tasks:");
 
         for (Task t: taskService.getAllTasks()){
             System.out.println(t.getId() + ": " + t.getTitle());
+            System.out.println("Description: " + t.getDescription());
         }
 
         System.out.println("\nFind task by ID:");
