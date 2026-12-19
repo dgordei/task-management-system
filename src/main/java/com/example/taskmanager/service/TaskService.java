@@ -11,12 +11,12 @@ public class TaskService {
     private final Map<Long, Task> tasks = new LinkedHashMap<>();
     private long nextId = 1;
 
-    public Task createTask(String title) {
+    public Task createTask(String title, String description) {
         if (title == null || title.isBlank()){
             throw new IllegalArgumentException("Task title must not be blank");
         }
 
-        Task task = new Task(nextId++,title.trim());
+        Task task = new Task(nextId++,title.trim(), description);
         tasks.put(task.getId(), task);
         return task;
     }
