@@ -13,7 +13,6 @@ public class Main {
 
         System.out.println("All tasks:");
 
-        System.out.println("Hook practice");
 
         for (Task t: taskService.getAllTasks()){
             System.out.println(t.getId() + ": " + t.getTitle());
