@@ -6,7 +6,6 @@ import com.example.taskmanager.service.TaskService;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Reset practice - step 1");
-        System.out.println("Revert practice");
 
         TaskService taskService = new TaskService();
         System.out.println("Task Manager");
